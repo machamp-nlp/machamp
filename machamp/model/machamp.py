@@ -464,7 +464,11 @@ class MachampModel(torch.nn.Module):
             if raw_text:
                 task_mask = None
             elif task not in task_masks or 1 not in task_masks[task]:
-                continue
+                if golds in [{}, None]:
+                    if 'task_mask' not in locals():
+                        task_mask = None
+                else:
+                    continue
             else:
                 task_mask = task_masks[task]
             
