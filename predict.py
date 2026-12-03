@@ -40,6 +40,8 @@ elif args.device == -1:
     device = 'cpu'
 else:
     device = 'cuda:' + str(args.device)
+if device != 'cpu':
+    torch.cuda.set_device(device)
 
 logger.info('loading model...')
 model = torch.load(args.torch_model, map_location=device, weights_only=False)

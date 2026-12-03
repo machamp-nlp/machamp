@@ -38,6 +38,8 @@ elif args.device == -1:
     device = 'cpu'
 else:
     device = 'cuda:' + str(args.device)
+if device != 'cpu':
+    torch.cuda.set_device(device)
 
 name = args.name
 if args.resume == '' and name == '':
